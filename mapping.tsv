@@ -1,0 +1,54 @@
+signature	size	N	source	bank	program	key	pitch	kind	rom	note
+01ce2041488d91e9	11696	79.5800	FF7.sf2	0	51	80		pitched		vote 1.00 (timing), bank 0 fallback
+05647351be63847b	4480	67.0800	FF7.sf2	0	46	67		pitched		vote 0.77 (hist), bank 0 fallback
+07aef080df37725b	3936	69.3900	FF7.sf2	0	56	69		pitched		vote 0.81 (hist), bank 0 fallback
+09aef90e57dc300f	7808	79.6400	FF7.sf2	3	49	80		pitched		vote 0.67 (timing)
+15e47bdf03cd929e	4368	69.3900	FF7.sf2	0	71	69		pitched		vote 0.86 (timing), bank 0 fallback
+169f6a6ad97d14cc	6304	67.0800	FF7.sf2	0	110	67		pitched		vote 1.00 (hist), bank 0 fallback
+285a7013b39e3265	9936	79.6200	FF7.sf2	0	4	80		pitched		vote 0.76 (hist), bank 0 fallback
+2d775cf4cf06ed30	5744	72.0600	FF7.sf2	1	24	72		pitched		vote 1.00 (timing)
+310dc6ec62413dc2	4192	70.8900	FF7.sf2	0	45	71		pitched		vote 0.88 (timing), bank 0 fallback
+33fa9fc250f829e3	128	79.0800	FF7.sf2	1	79	79		pitched		vote 0.64 (timing)
+347449eecbb8106f	2432	79.0800	FF7.sf2	0	73	79		pitched	yes	vote 0.76 (timing), bank 0 fallback
+35b9792573f7ae09	3296	45.3900	FF7.sf2	0	38	45		pitched	yes	vote 0.87 (hist), bank 0 fallback
+3c1804fbfbde7b0d	5680	39.2100	FF7.sf2	0	33	39		pitched		vote 0.67 (hist), bank 0 fallback
+435a6d542b1eed14	3936	57.3900	FF7.sf2	0	57	57		pitched		vote 0.72 (timing), bank 0 fallback
+4c45ebde0a1bcfac	5296	55.0800	FF7.sf2	1	27	55		pitched		vote 1.00 (hist)
+691c5dd63d3775a1	7856	68.9000	FF7.sf2	0	25	69		pitched		vote 0.70 (timing), bank 0 fallback
+8232a5e65ffe76a2	8000	67.4900	FF7.sf2	0	50	67		pitched		vote 1.00 (timing), bank 0 fallback
+842b4cd260560d07	13200	59.7600	FF7.sf2	0	15	60		pitched		vote 1.00 (timing), bank 0 fallback
+84a77baaecc01fb2	11472	78.2600	FF7.sf2	1	49	78		pitched		red.mid ch0/14/15 1/49 Hstr - Strings2
+89364c003dd13263	3312	42.9200	FF7.sf2	0	28	43		pitched		vote 1.00 (hist), bank 0 fallback
+8b2db4a445f57264	80	91.0800	FF7.sf2	1	78	91		pitched		vote 0.67 (timing)
+a40d0439194b1439	6016	86.1000	FF7.sf2	1	0	86		pitched		vote 0.89 (timing)
+a49a4abffffd6526	96	67.0800	FF7.sf2	0	62	67		pitched		vote 1.00 (timing), bank 0 fallback
+b1a292fe795cae01	1696	79.0700	FF7.sf2	0	84	79		pitched		vote 1.00 (hist), bank 0 fallback
+b201b8e010383faf	64	82.1200	FF7.sf2	1	49	82		pitched		vote 1.00 (timing)
+b5168dc3e4f262bb	48	91.0800	FF7.sf2	0	46	91		pitched		vote 0.67 (timing), bank 0 fallback
+b83ad7b5b1641421	1168	68.5800	FF7.sf2	1	16	69		pitched		vote 1.00 (hist)
+c8c6bfb3578e0167	3920	45.3900	FF7.sf2	1	32	45		pitched		vote 0.92 (timing)
+cd4e951580ed50e1	48	91.0800	FF7.sf2	1	81	91		pitched		vote 1.00 (timing)
+d5b4b49b92980d48	4880	79.0800	FF7.sf2	0	68	79		pitched		vote 1.00 (timing), bank 0 fallback
+dd699aef76d4d141	4800	48.0600	FF7.sf2	0	70	48		pitched		vote 0.88 (timing), bank 0 fallback
+dedfacaa3c01e7f0	4016	63.3300	FF7.sf2	0	4	63		pitched		vote 1.00 (hist), bank 0 fallback
+e3d62d316bff5a49	4176	63.2100	FF7.sf2	0	105	63		pitched		vote 1.00 (hist), bank 0 fallback
+ecda5d4b1ee312b0	3344	72.0600	FF7.sf2	0	24	72		pitched		vote 1.00 (timing), bank 0 fallback
+f14690e4c8a80836	144	81.3900	FF7.sf2	0	91	81		pitched		vote 1.00 (timing), bank 0 fallback
+f26bc0fa2202d82e	5680	86.6800	FF7.sf2	0	14	87		pitched		vote 0.83 (timing), bank 0 fallback
+f4f6bb575ad14a96	12992	48.2000	FF7.sf2	0	30	48		pitched		vote 1.00 (hist), bank 0 fallback
+f8909991ce1c1e15	5600	65.6900	FF7.sf2	0	60	66		pitched		vote 0.83 (timing), bank 0 fallback
+fe0dbb45aef0a7b8	48	91.0800	FF7.sf2	2	81	91		pitched		vote 0.67 (timing)
+304074b8854ad6bc	2832	60.0000	FF7.sf2	128	0	70	0x1000	drum		GM drum key 70, vote 1.00, dominant pitch share 0.821
+3930f04405c66fbd	5744	60.0000	FF7.sf2	128	0	40	0x1000	drum		GM drum key 40, vote 0.86, dominant pitch share 0.937
+52fcb3ceec1d72c0	5744	60.0000	FF7.sf2	128	0	46	0x0879	drum		GM drum key 46, vote 1.00, dominant pitch 1.000
+5b9e76b354e9a164	5744	60.0000	FF7.sf2	128	0	54	0x0a14	drum		GM drum key 54, vote 0.50, dominant pitch share 0.811
+62eeb07d4e52d144	2400	60.0000	FF7.sf2	128	0	42	0x0f1a	drum		GM drum key 42, vote 0.67, dominant pitch 1.000
+bba9f082ee3966a4	3600	60.0000	FF7.sf2	128	0	36	0x1000	drum		GM drum key 36, vote 0.50, dominant pitch share 0.889
+cc1424ada237ca76	8016	60.0000	FF7.sf2	128	0	38	0x0a14	drum		GM drum key 38, vote 1.00, dominant pitch share 0.822
+ffcb1c44b0118c35	11024	60.0000	FF7.sf2	128	0	70	0x078d	drum		GM drum key 70, vote 1.00, dominant pitch share 0.878
+13da60f2d0786253	6752	60.0000	FF7.sf2	0	116	29	0x06ba	perc		red.mid ch12 2/116 key 29, quarter notes, struck at 0x06ba
+01678d5cd5c10e9d	9312	60.0000	FF7.sf2	0	116	29	0x0800	perc		red.mid ch13 2/116 key 29, 1-2-2 pattern, struck at 0x0800
+5145fb095eaf0163	56816	60.0000	lb2.SF2	0	115	60	0x0800	choir		One-Winged Angel choir phrase, lb2.SF2 0/115 key 60, struck at 0x0800
+e41ec8fe9ce313e0	23424	60.0000	lb2.SF2	0	115	61	0x0800	choir		One-Winged Angel choir phrase, lb2.SF2 0/115 key 61, struck at 0x0800
+7e7747f1f556bf15	28144	60.0000	lb2.SF2	0	115	62	0x0800	choir		One-Winged Angel choir phrase, lb2.SF2 0/115 key 62, struck at 0x0800
+60faa0f9a7eec7ef	26464	60.0000	lb2.SF2	0	115	63	0x0800	choir		One-Winged Angel choir phrase, lb2.SF2 0/115 key 63, struck at 0x0800
