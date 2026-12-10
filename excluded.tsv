@@ -6,17 +6,10 @@ a4aa9a02aa65f31d	driver keep-alive: near-silent one-block loop, left original
 475988030e1579ed	drum: no dominant pitch (top 0x0699 15.1% of 4208), played as a tonal part
 cc7cba7d1052bcf1	drum: no dominant pitch (top 0x3c68 4.8% of 21), played as a tonal part
 e07976f8576d829b	drum: no dominant pitch (top 0x0640 7.3% of 18332), played as a tonal part
-22a6653ed76f168b	unresolved pairing: vote 0.33 (voters=3 timing=0 hist=3)
-83e701552beb5e0d	unresolved pairing: vote 0.33 (voters=3 timing=2 hist=1)
-8d046ddaf516a590	unresolved pairing: vote 0.33 (voters=3 timing=1 hist=2)
-98bac1ef70b48782	unresolved pairing: vote 0.50 (voters=18 timing=9 hist=9)
-9dabeda8c0e97446	unresolved pairing: vote 0.50 (voters=2 timing=1 hist=1)
-aac5dab9e6ab396e	unresolved pairing: vote 0.50 (voters=2 timing=0 hist=2)
-b77b8894933e313e	unresolved pairing: vote 0.25 (voters=4 timing=2 hist=2)
-b88409ce6dc29b6b	unresolved pairing: vote 0.50 (voters=2 timing=1 hist=1)
-cba38d38107d4b5a	unresolved pairing: vote 0.50 (voters=2 timing=0 hist=2)
-d4115fa2cf8e0da5	unresolved pairing: vote 0.40 (voters=5 timing=0 hist=5)
-dd2b2104ce40c18b	unresolved pairing: vote 0.50 (voters=2 timing=2 hist=0)
-e307403176580758	unresolved pairing: vote 0.56 (voters=9 timing=3 hist=6)
-e3e21ca7df994032	unresolved pairing: vote 0.44 (voters=9 timing=4 hist=5)
-f9a35c91194b9404	unresolved pairing: vote 0.20 (voters=5 timing=1 hist=4)
+8d046ddaf516a590	pending listening: Jstr 2/48 (loop profile 0.7 dB from Jstr) vs Hstr - SynthStrings1 4/50 (sid2.mid timing 0.13-0.16)
+98bac1ef70b48782	pending listening: Tuba 0/58 leads timing in 8 aligned songs, Trombone 0/57 in 5
+9dabeda8c0e97446	pending listening: Low Strings 5/48 (earis.mid timing 0.63) vs StringsF 4/48 (loop profile 0.6 dB from stringsf_5C)
+b77b8894933e313e	pending listening: Hstr - SynthStrings1 4/50 (loop profile 0.2 dB from hstr_5C) vs Jstr - SynthStrings 3/50 (oa.mid timing 0.43)
+cba38d38107d4b5a	unresolved: layered at the same pitch with 9dabeda8c0e97446 in Anxious Heart (waveform corr 0.78), no loop profile match (best 4.0 dB), no timing match
+d4115fa2cf8e0da5	unresolved: one-shot with no loop to profile, played as chords at three fixed pitches, none of its 9 songs aligns with its MIDI
+e3e21ca7df994032	pending listening: Taiko 1/116 (Taiko part timing in 6 songs), zone taiko2 at key 33 vs taiko at key 29, struck at 0x0800

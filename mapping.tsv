@@ -5,6 +5,7 @@ signature	size	N	source	bank	program	key	pitch	kind	rom	note
 09aef90e57dc300f	7808	79.6400	FF7.sf2	3	49	80		pitched		vote 0.67 (timing)
 15e47bdf03cd929e	4368	69.3900	FF7.sf2	0	71	69		pitched		vote 0.86 (timing), bank 0 fallback
 169f6a6ad97d14cc	6304	67.0800	FF7.sf2	0	110	67		pitched		vote 1.00 (hist), bank 0 fallback
+22a6653ed76f168b	3072	84.0000	FF7.sf2	0	17	84		pitched		B3, N from the loop pitch (estimator gave 90.87): loop harmonic profile 0.4 dB from B3 (next sample 9.4 dB); note-histogram top in 415, second in 120
 285a7013b39e3265	9936	79.6200	FF7.sf2	0	4	80		pitched		vote 0.76 (hist), bank 0 fallback
 2d775cf4cf06ed30	5744	72.0600	FF7.sf2	1	24	72		pitched		vote 1.00 (timing)
 310dc6ec62413dc2	4192	70.8900	FF7.sf2	0	45	71		pitched		vote 0.88 (timing), bank 0 fallback
@@ -16,27 +17,33 @@ signature	size	N	source	bank	program	key	pitch	kind	rom	note
 4c45ebde0a1bcfac	5296	55.0800	FF7.sf2	1	27	55		pitched		vote 1.00 (hist)
 691c5dd63d3775a1	7856	68.9000	FF7.sf2	0	25	69		pitched		vote 0.70 (timing), bank 0 fallback
 8232a5e65ffe76a2	8000	67.4900	FF7.sf2	0	50	67		pitched		vote 1.00 (timing), bank 0 fallback
+83e701552beb5e0d	48	91.0772	FF7.sf2	1	79	72		pitched		PulseS2 key 72 (looped pulseS_4C zone): the sample is a 50% square, 2.1 dB from pulseS_4C (next 10.1 dB); timing split three ways across songs
 842b4cd260560d07	13200	59.7600	FF7.sf2	0	15	60		pitched		vote 1.00 (timing), bank 0 fallback
 84a77baaecc01fb2	11472	78.2600	FF7.sf2	1	49	78		pitched		red.mid ch0/14/15 1/49 Hstr - Strings2
 89364c003dd13263	3312	42.9200	FF7.sf2	0	28	43		pitched		vote 1.00 (hist), bank 0 fallback
 8b2db4a445f57264	80	91.0800	FF7.sf2	1	78	91		pitched		vote 0.67 (timing)
 a40d0439194b1439	6016	86.1000	FF7.sf2	1	0	86		pitched		vote 0.89 (timing)
 a49a4abffffd6526	96	67.0800	FF7.sf2	0	62	67		pitched		vote 1.00 (timing), bank 0 fallback
+aac5dab9e6ab396e	128	60.0578	FF7.sf2	1	80	60		pitched		Prophet: loop harmonic profile 0.3 dB from prophet (next 7.2 dB); no aligned song to time it against
 b1a292fe795cae01	1696	79.0700	FF7.sf2	0	84	79		pitched		vote 1.00 (hist), bank 0 fallback
 b201b8e010383faf	64	82.1200	FF7.sf2	1	49	82		pitched		vote 1.00 (timing)
 b5168dc3e4f262bb	48	91.0800	FF7.sf2	0	46	91		pitched		vote 0.67 (timing), bank 0 fallback
 b83ad7b5b1641421	1168	68.5800	FF7.sf2	1	16	69		pitched		vote 1.00 (hist)
+b88409ce6dc29b6b	336	52.1016	FF7.sf2	0	81	52		pitched		moog: loop harmonic profile 0.1 dB from moog_6C/moog (next other sample 4.2 dB); no timing match
 c8c6bfb3578e0167	3920	45.3900	FF7.sf2	1	32	45		pitched		vote 0.92 (timing)
 cd4e951580ed50e1	48	91.0800	FF7.sf2	1	81	91		pitched		vote 1.00 (timing)
 d5b4b49b92980d48	4880	79.0800	FF7.sf2	0	68	79		pitched		vote 1.00 (timing), bank 0 fallback
+dd2b2104ce40c18b	13296	67.5500	FF7.sf2	0	52	65		pitched		Choir key 65 (choir zone), N from the loop pitch (estimator gave 79.55, an octave up): loop harmonic profile 0.8 dB from choir (next 7.0 dB); no timing match
 dd699aef76d4d141	4800	48.0600	FF7.sf2	0	70	48		pitched		vote 0.88 (timing), bank 0 fallback
 dedfacaa3c01e7f0	4016	63.3300	FF7.sf2	0	4	63		pitched		vote 1.00 (hist), bank 0 fallback
+e307403176580758	3936	50.3698	FF7.sf2	0	1	50		pitched		sinra.mid ch5 timing 0.62 (8x the offset null), note histograms 0.99-1.00 in 8 songs, loop profile 0.5 dB from lpiano (next 6.2 dB)
 e3d62d316bff5a49	4176	63.2100	FF7.sf2	0	105	63		pitched		vote 1.00 (hist), bank 0 fallback
 ecda5d4b1ee312b0	3344	72.0600	FF7.sf2	0	24	72		pitched		vote 1.00 (timing), bank 0 fallback
 f14690e4c8a80836	144	81.3900	FF7.sf2	0	91	81		pitched		vote 1.00 (timing), bank 0 fallback
 f26bc0fa2202d82e	5680	86.6800	FF7.sf2	0	14	87		pitched		vote 0.83 (timing), bank 0 fallback
 f4f6bb575ad14a96	12992	48.2000	FF7.sf2	0	30	48		pitched		vote 1.00 (hist), bank 0 fallback
 f8909991ce1c1e15	5600	65.6900	FF7.sf2	0	60	66		pitched		vote 0.83 (timing), bank 0 fallback
+f9a35c91194b9404	2544	44.9800	FF7.sf2	1	39	45		pitched		Kbass, N from the loop pitch (estimator gave 56.98, an octave up): loop harmonic profile 0.4 dB from kbass (next 7.1 dB); no aligned song to time it against
 fe0dbb45aef0a7b8	48	91.0800	FF7.sf2	2	81	91		pitched		vote 0.67 (timing)
 304074b8854ad6bc	2832	60.0000	FF7.sf2	128	0	70	0x1000	drum		GM drum key 70, vote 1.00, dominant pitch share 0.821
 3930f04405c66fbd	5744	60.0000	FF7.sf2	128	0	40	0x1000	drum		GM drum key 40, vote 0.86, dominant pitch share 0.937
