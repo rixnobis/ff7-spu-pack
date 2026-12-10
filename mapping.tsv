@@ -59,3 +59,8 @@ ffcb1c44b0118c35	11024	60.0000	FF7.sf2	128	0	70	0x078d	drum		GM drum key 70, vot
 e41ec8fe9ce313e0	23424	60.0000	lb2.SF2	0	115	61	0x0800	choir		One-Winged Angel choir phrase, lb2.SF2 0/115 key 61, struck at 0x0800
 7e7747f1f556bf15	28144	60.0000	lb2.SF2	0	115	62	0x0800	choir		One-Winged Angel choir phrase, lb2.SF2 0/115 key 62, struck at 0x0800
 60faa0f9a7eec7ef	26464	60.0000	lb2.SF2	0	115	63	0x0800	choir		One-Winged Angel choir phrase, lb2.SF2 0/115 key 63, struck at 0x0800
+e3e21ca7df994032	14304	60.0000	FF7.sf2	1	116	29	0x0800	perc		Taiko key 29 (taiko zone), struck at 0x0800: Taiko part timing in 6 songs; zone chosen by ear over taiko2 on a scale A/B
+98bac1ef70b48782	3520	51.2142	FF7.sf2	0	57	51		pitched		Trombone: Tuba and Trombone parts both time against it (8 and 5 songs); chosen by ear on a scale A/B
+9dabeda8c0e97446	12496	77.7421	FF7.sf2	5	48	78		pitched		Low Strings: earis.mid ch12 timing 0.63 (next 0.15); chosen by ear over StringsF on a scale A/B
+8d046ddaf516a590	8576	74.5579	FF7.sf2	2	48	75		pitched		Jstr: loop harmonic profile 0.7 dB from Jstr (next 3.2 dB); chosen by ear over Hstr on a scale A/B
+b77b8894933e313e	12032	62.3434	FF7.sf2	4	50	62		pitched		Hstr - SynthStrings1: loop harmonic profile 0.2 dB from hstr_5C (next 6.6 dB); chosen by ear over Jstr on a scale A/B
