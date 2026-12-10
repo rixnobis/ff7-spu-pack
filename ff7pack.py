@@ -265,7 +265,9 @@ def load_mapping(path):
                 chk(len(sig) == 16 and all(c in '0123456789abcdef' for c in sig), 'bad signature')
                 row = dict(sig=sig, size=int(r['size']), nstr=r['N'], N=float(r['N']), src=r['source'],
                            bank=int(r['bank']), prog=int(r['program']), key=int(r['key']),
-                           pitch=int(r['pitch'], 16) if r['pitch'] else None, kind=r['kind'], rom=r['rom'] == 'yes')
+                           pitch=int(r['pitch'], 16) if r['pitch'] else None, kind=r['kind'], rom=r['rom'] == 'yes',
+                           gain=float(r['gain_db']) if (r.get('gain_db') or '').strip() else 0.0)
+                chk(-24 <= row['gain'] <= 24, 'bad gain_db')
                 chk(row['size'] % 16 == 0 and 16 <= row['size'] <= 524288, 'bad size')
                 chk(0 <= row['N'] < 128, 'bad N')
                 chk(row['src'] in SF2_SOURCES, 'unknown source %r' % row['src'])
@@ -357,6 +359,11 @@ def main(argv):
             else:
                 res = resolve(m, c, r['key'], drum_pitch=r['pitch'])
                 nrec = '60.0000'
+            if r['gain']:
+                g = 10 ** (r['gain'] / 20)
+                res['pcm'] = [int(round(v * g)) for v in res['pcm']]
+                chk(max(abs(v) for v in res['pcm']) <= 32767, 'gain_db %+.1f clips the sample' % r['gain'])
+                res['notes'].append('gain %+.1f dB' % r['gain'])
         except Bad as ex:
             skipped.append((sig, str(ex))); continue
         seen.add(sig)

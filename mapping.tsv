@@ -1,4 +1,4 @@
-signature	size	N	source	bank	program	key	pitch	kind	rom	note
+signature	size	N	source	bank	program	key	pitch	kind	rom	note	gain_db
 01ce2041488d91e9	11696	79.5800	FF7.sf2	0	51	80		pitched		vote 1.00 (timing), bank 0 fallback
 05647351be63847b	4480	67.0800	FF7.sf2	0	46	67		pitched		vote 0.77 (hist), bank 0 fallback
 07aef080df37725b	3936	69.3900	FF7.sf2	0	56	69		pitched		vote 0.81 (hist), bank 0 fallback
@@ -64,3 +64,5 @@ e3e21ca7df994032	14304	60.0000	FF7.sf2	1	116	29	0x0800	perc		Taiko key 29 (taiko
 9dabeda8c0e97446	12496	77.7421	FF7.sf2	5	48	78		pitched		Low Strings: earis.mid ch12 timing 0.63 (next 0.15); chosen by ear over StringsF on a scale A/B
 8d046ddaf516a590	8576	74.5579	FF7.sf2	2	48	75		pitched		Jstr: loop harmonic profile 0.7 dB from Jstr (next 3.2 dB); chosen by ear over Hstr on a scale A/B
 b77b8894933e313e	12032	62.3434	FF7.sf2	4	50	62		pitched		Hstr - SynthStrings1: loop harmonic profile 0.2 dB from hstr_5C (next 6.6 dB); chosen by ear over Jstr on a scale A/B
+cba38d38107d4b5a	12496	77.7210	FF7.sf2	0	48	78		pitched		Strings: layered with 9dabeda8c0e97446 in Anxious Heart; chosen by ear over StringsN and Source2 on a scale A/B
+d4115fa2cf8e0da5	14304	60.0000	FF7.sf2	128	0	45	0x0bfc	perc		Tom (FF7 Percussion key 45), struck at 0x0bfc, its most used pitch of three; chosen by ear over tom key 47 and the snare on a hit A/B	2.3
