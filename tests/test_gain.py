@@ -21,7 +21,9 @@ HDR = 'signature\tsize\tN\tsource\tbank\tprogram\tkey\tpitch\tkind\trom\tnote\tg
 SIG = '0123456789abcdef'
 
 
-class GainTest(unittest.TestCase):
+class Fixture(unittest.TestCase):
+    """A temporary --sf2-dir holding the synthetic FF7.sf2."""
+
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         d = self.dir.name
@@ -47,6 +49,8 @@ class GainTest(unittest.TestCase):
                                '-o', os.path.join(d, 'out.sf2')])
         return rc, out.getvalue() + err.getvalue()
 
+
+class GainTest(Fixture):
     def test_gain_within_headroom_builds(self):
         rc, text = self.build('4.2')
         self.assertEqual(rc, 0, text)
