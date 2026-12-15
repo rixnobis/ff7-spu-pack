@@ -283,8 +283,10 @@ def load_mapping(path):
                 row = dict(sig=sig, size=int(r['size']), nstr=r['N'], N=float(r['N']), src=r['source'],
                            bank=int(r['bank']), prog=int(r['program']), key=int(r['key']),
                            pitch=int(r['pitch'], 16) if r['pitch'] else None, kind=r['kind'], rom=r['rom'] == 'yes',
-                           gain=float(r['gain_db']) if (r.get('gain_db') or '').strip() else 0.0)
+                           gain=float(r['gain_db']) if (r.get('gain_db') or '').strip() else 0.0,
+                           delay=float(r['delay_ms']) if (r.get('delay_ms') or '').strip() else 0.0)
                 chk(-24 <= row['gain'] <= 24, 'bad gain_db')
+                chk(0 <= row['delay'] <= 1000, 'bad delay_ms')
                 chk(row['size'] % 16 == 0 and 16 <= row['size'] <= 524288, 'bad size')
                 chk(0 <= row['N'] < 128, 'bad N')
                 chk(row['src'] in SF2_SOURCES, 'unknown source %r' % row['src'])
@@ -382,6 +384,13 @@ def main(argv):
                 g = 10 ** (r['gain'] / 20)
                 res['pcm'] = [int(round(v * g)) for v in res['pcm']]
                 res['notes'].append('gain %+.1f dB' % r['gain'])
+            if r['delay']:
+                # Leading silence, at the sample's own rate; the loop moves with the audio.
+                n = int(round(r['delay'] * res['rate'] / 1000))
+                res['pcm'] = [0] * n + res['pcm']
+                if res['loop']:
+                    res['loop'] = (res['loop'][0] + n, res['loop'][1] + n)
+                res['notes'].append('delay %g ms (%d points)' % (r['delay'], n))
         except Bad as ex:
             skipped.append((sig, str(ex))); continue
         seen.add(sig)
