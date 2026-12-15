@@ -242,6 +242,23 @@ def write_sf2(path, samples, comment):
         f.write(b'RIFF' + struct.pack('<I', len(body)) + body)
 
 # ---------------------------------------------------------------- main
+def fits(pcm, gain_db):
+    """True if scaling pcm by gain_db keeps every point in 16 bits."""
+    g = 10 ** (gain_db / 20)
+    return max(abs(int(round(v * g))) for v in pcm) <= 32767
+
+
+def max_gain(pcm):
+    """Largest gain_db, in 0.1 dB steps, that fits(pcm, gain_db)."""
+    peak = max(1, max(abs(v) for v in pcm))
+    g = math.floor(200 * math.log10(32767 / peak)) / 10
+    while not fits(pcm, g):
+        g = round(g - 0.1, 1)
+    while fits(pcm, round(g + 0.1, 1)):
+        g = round(g + 0.1, 1)
+    return g
+
+
 def select(cands, key, kind, m):
     """Pick the zone the prototype picked: first zone for perc, else the root key nearest the key (ties: file order)."""
     if kind == 'perc':
@@ -332,7 +349,7 @@ def main(argv):
         except Bad as ex:
             print('error: %s: %s' % (p, ex), file=sys.stderr); return 1
         models[name]['rom'] = rom if name == 'FF7.sf2' else None
-    samples, recs, log, skipped = [], [], [], []
+    samples, recs, log, skipped, refused = [], [], [], [], []
     seen = set()
     for r in rows:
         sig = r['sig']
@@ -360,9 +377,10 @@ def main(argv):
                 res = resolve(m, c, r['key'], drum_pitch=r['pitch'])
                 nrec = '60.0000'
             if r['gain']:
+                if not fits(res['pcm'], r['gain']):
+                    refused.append((sig, r['gain'], max_gain(res['pcm']))); continue
                 g = 10 ** (r['gain'] / 20)
                 res['pcm'] = [int(round(v * g)) for v in res['pcm']]
-                chk(max(abs(v) for v in res['pcm']) <= 32767, 'gain_db %+.1f clips the sample' % r['gain'])
                 res['notes'].append('gain %+.1f dB' % r['gain'])
         except Bad as ex:
             skipped.append((sig, str(ex))); continue
@@ -375,6 +393,11 @@ def main(argv):
         log.append([sig, nrec, '%s%d/%d/%s' % ('lb2:' if r['src'] == 'lb2.SF2' else '', pr[2], pr[1], pr[0]), 'no',
                     '%d-%d' % c['krange'], '', str(res['rate']), str(res['root']), str(res['corr']),
                     ('%d-%d' % res['loop']) if res['loop'] else 'no', ';'.join(res['notes'] + extra)])
+    if refused:
+        for sig, gain, top in refused:
+            print('error: %s: gain_db %+.1f clips the sample; the most it takes is %+.1f' % (sig, gain, top),
+                  file=sys.stderr)
+        return 1
     write_sf2(a.output, samples, '\n'.join(recs) + '\n')
     if a.log:
         with open(a.log, 'w') as f:
