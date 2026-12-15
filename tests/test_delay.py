@@ -6,9 +6,8 @@ Run from the repository root: python3 -m unittest discover tests
 import contextlib
 import io
 import os
+import struct
 import unittest
-
-import numpy as np
 
 from test_gain import Fixture, HDR, SIG, ff7pack
 
@@ -30,7 +29,8 @@ class DelayTest(Fixture):
         data = open(os.path.join(self.dir.name, 'out.sf2'), 'rb').read()
         m = ff7pack.parse_sf2(data)
         sh = m['sh'][0]
-        pcm = np.frombuffer(data, '<i2', sh['e'] - sh['s'], m['smpl_o'] + 2 * sh['s'])
+        n = sh['e'] - sh['s']
+        pcm = list(struct.unpack_from('<%dh' % n, data, m['smpl_o'] + 2 * sh['s']))
         return pcm, sh
 
     def test_delay_pads_and_shifts_loop(self):
@@ -42,8 +42,8 @@ class DelayTest(Fixture):
         ref, rs = self.sample()
         n = 441  # 10 ms at 44100 Hz
         self.assertEqual(len(plain), len(ref) + n)
-        self.assertFalse(plain[:n].any())
-        self.assertTrue((plain[n:] == ref).all())
+        self.assertEqual(plain[:n], [0] * n)
+        self.assertEqual(plain[n:], ref)
         self.assertEqual(ps['ls'] - ps['s'], rs['ls'] - rs['s'] + n)
         self.assertEqual(ps['le'] - ps['s'], rs['le'] - rs['s'] + n)
 
