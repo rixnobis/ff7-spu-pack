@@ -254,6 +254,8 @@ def max_gain(pcm):
     g = math.floor(200 * math.log10(32767 / peak)) / 10
     while not fits(pcm, g):
         g = round(g - 0.1, 1)
+    while fits(pcm, round(g + 0.1, 1)):
+        g = round(g + 0.1, 1)
     return g
 
 

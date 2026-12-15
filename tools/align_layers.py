@@ -2,7 +2,8 @@
 
 Anxious Heart layers two string samples, cba3 and 9dab, playing the same notes. Give this script
 four WAVs of the same window, each holding ONE layer alone (every other sample in the track
-silenced): the original cba3 and 9dab, and their replacements from the pack. It prints
+silenced): the original cba3 and 9dab, and their replacements from a pack built with NO gain_db on
+those two rows (the gains printed are absolute values for that column, not corrections). It prints
 
   - the lag that best lines the replaced cba3 up with the original cba3, and how well it lines up,
   - what that lag does to the summed level,
@@ -23,8 +24,8 @@ usage: python3 tools/align_layers.py DIR [--plot out.png] [--max-gain CBA3,9DAB]
        clipping (16-bit sample points have a ceiling, and the pack format carries no level).
 """
 import argparse
-import struct
 import sys
+import wave
 
 import numpy as np
 
@@ -33,14 +34,12 @@ MAX_LAG_MS = 20
 
 def load(path):
     """Mono float signal (mean of the channels) and its sample rate."""
-    d = open(path, 'rb').read()
-    assert d[:4] == b'RIFF' and d[8:12] == b'WAVE', path
-    ch, rate, bits = struct.unpack_from('<H', d, 22)[0], struct.unpack_from('<I', d, 24)[0], struct.unpack_from('<H', d, 34)[0]
-    assert bits == 16, path
-    i = d.find(b'data')
-    n = struct.unpack_from('<I', d, i + 4)[0]
-    x = np.frombuffer(d[i + 8:i + 8 + n], dtype='<i2').astype(float)
-    return x.reshape(-1, ch).mean(1), rate
+    with wave.open(path, 'rb') as w:
+        assert w.getsampwidth() == 2, path
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype='<i2').astype(float)
+        x = x.reshape(-1, w.getnchannels()).mean(1)
+        assert np.any(x), '%s is silent: pick a window where the layer plays' % path
+        return x, w.getframerate()
 
 
 def db(x):
@@ -87,7 +86,8 @@ def main(argv):
     for name in ('orig_cba3', 'orig_9dab', 'repl_cba3', 'repl_9dab'):
         w[name], rate = load('%s/%s.wav' % (args.dir, name))
     oc, od, rc, rd = w['orig_cba3'], w['orig_9dab'], w['repl_cba3'], w['repl_9dab']
-    L = MAX_LAG_MS * rate // 1000
+    # Lags past the shorter signal's length would wrap around in the FFT's circular result.
+    L = min(MAX_LAG_MS * rate // 1000, len(oc) - 1, len(rc) - 1, len(od) - 1)
 
     print('layer levels (dBFS)    cba3 %7.2f  9dab %7.2f   original' % (db(oc), db(od)))
     print('                       cba3 %7.2f  9dab %7.2f   replaced' % (db(rc), db(rd)))
@@ -100,7 +100,7 @@ def main(argv):
     # 1. Is there a start offset that lines the replaced cba3 up with the original one?
     lags, r = window(xcorr(oc, rc), L)
     k = int(lags[np.argmax(r)])
-    print('\nreplaced cba3 vs original cba3, lags +-%d ms:' % MAX_LAG_MS)
+    print('\nreplaced cba3 vs original cba3, lags +-%.1f ms:' % (1000 * L / rate))
     print('  peak at %+d samples (%+.2f ms), correlation %.3f (at lag 0: %.3f)'
           % (k, 1000 * k / rate, r.max(), r[L]))
     print('  replaced pair with cba3 shifted by %+d: %.2f dBFS (unshifted %.2f, original %.2f)'
